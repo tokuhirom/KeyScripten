@@ -52,8 +52,10 @@ And so, your javascript code can send any keyboard events to the OS.
 
 ## Release process
 
- - Update version field in `src-tauri/tauri.conf.json5`.
- - Create new GitHub release s in draft.
+ - Update version field in `src-tauri/tauri.conf.json5` and merge it to main.
+ - Push a tag with the same version (e.g. `git tag 0.7.0 && git push origin 0.7.0`).
+ - The release workflow builds the app, attaches it to a draft release and publishes it once every asset is attached (Immutable Releases).
+   If a build fails, nothing is published; fix it and run the workflow again by hand with the tag.
 
 ## LICENSE
 
